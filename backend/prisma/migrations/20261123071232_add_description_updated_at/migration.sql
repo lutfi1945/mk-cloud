@@ -1,0 +1,12 @@
+ALTER TABLE "Task"
+ADD COLUMN "description" TEXT;
+
+ALTER TABLE "Task"
+ADD COLUMN "updatedAt" TIMESTAMP(3);
+
+UPDATE "Task"
+SET "updatedAt" = CURRENT_TIMESTAMP
+WHERE "updatedAt" IS NULL;
+
+ALTER TABLE "Task"
+ALTER COLUMN "updatedAt" SET NOT NULL;
