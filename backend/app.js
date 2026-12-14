@@ -4,7 +4,7 @@ const cors = require("cors");
 
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const taskRoutes = require("./routes/taskRoutes");
 
@@ -19,6 +19,7 @@ app.get("/", (req, res) => {
   res.send("Task Management API");
 });
 
-app.listen(PORT, () => {
+// Start server
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server berjalan pada port ${PORT}`);
 });
